@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCloud - Portal Pembelajaran</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Auth View (Login & Register sesuai Tugas 10) -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <h1 class="auth-title">EduCloud</h1>
+      <p class="auth-sub">Sistem Manajemen Kelas & Pengumpulan Tugas</p>
+      <form id="loginForm">
+        <label>NIM / Username</label>
+        <input type="text" id="loginUser" value="103012430026" required />
+        <label>Password</label>
+        <input type="password" id="loginPass" value="123" required />
+        <button type="submit" class="btn-primary full">Login</button>
+        <p class="switch-text">Belum punya akun? <a href="#" onclick="toggleAuth('register')">Register</a></p>
+      </form>
+      <form id="registerForm" class="hidden">
+        <label>Nama Lengkap</label>
+        <input type="text" id="regName" required />
+        <label>NIM / Email</label>
+        <input type="text" id="regUser" required />
+        <label>Password</label>
+        <input type="password" id="regPass" required />
+        <label>Role</label>
+        <select id="regRole"><option value="Mahasiswa">Mahasiswa</option><option value="Dosen">Dosen</option></select>
+        <button type="submit" class="btn-primary full">Register</button>
+        <p class="switch-text">Sudah punya akun? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+      </form>
+      <p id="authMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <!-- Main Dashboard View -->
+  <div id="appView" class="layout hidden">
+    <aside class="sidebar">
+      <h1 class="brand">EduCloud</h1>
+      <nav>
+        <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+        <button class="nav-btn" onclick="showTab('courses', this)">Courses</button>
+        <button class="nav-btn" onclick="showTab('submissions', this)">Submissions</button>
+        <button class="nav-btn logout" onclick="logout()">Logout</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Cari mahasiswa, mata kuliah, atau tugas..." oninput="renderAll()" />
+        <span id="userBadge" class="role-badge">Portal Akademik</span>
+      </header>
+
+      <section id="tab-dashboard" class="panel">
+        <h2>Dashboard Akademik EduCloud</h2>
+        <div class="card-grid" style="margin-bottom:18px">
+          <div class="card"><span class="card-label">Total Mahasiswa</span><strong id="countStudents">0</strong></div>
+          <div class="card"><span class="card-label">Mata Kuliah Aktif</span><strong id="countCourses">0</strong></div>
+          <div class="card"><span class="card-label">Total Submissions</span><strong id="countSubmissions">0</strong></div>
+        </div>
+        <h3>Form Upload & Nilai Tugas</h3>
+        <form id="submissionForm" class="inline-form">
+          <select id="subStudentId"></select>
+          <select id="subCourseId"></select>
+          <input type="text" id="subTitle" placeholder="Judul Tugas (mis. Tugas 11)" required />
+          <button type="submit" class="btn-primary">Submit</button>
+        </form>
+        <table>
+          <thead><tr><th>ID</th><th>Nama Mahasiswa</th><th>Mata Kuliah</th><th>Judul Tugas</th><th>Status</th><th>Nilai</th><th>Aksi</th></tr></thead>
+          <tbody id="submissionTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-courses" class="panel hidden">
+        <h2>Daftar Mata Kuliah & Kuota Kelas (Courses)</h2>
+        <div id="courseList" class="card-grid"></div>
+      </section>
+
+      <section id="tab-submissions" class="panel hidden">
+        <h2>Daftar Pengumpulan & Penilaian Tugas (Submissions)</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Mahasiswa</th><th>Mata Kuliah</th><th>Tanggal</th><th>Status</th><th>Nilai</th></tr></thead>
+          <tbody id="submissionDetailBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
